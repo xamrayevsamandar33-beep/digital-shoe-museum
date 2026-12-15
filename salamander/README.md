@@ -39,7 +39,7 @@ _redirects, vercel.json   /models/xxx kabi to'g'ridan-to'g'ri linklar uchun
 **Vercel:** papkani GitHub ga yuklab import qiling (`vercel.json` tayyor).
 
 Deploydan keyin:
-1. Saytingiz manzilini (masalan `https://salamander-museum.netlify.app` yoki o'z domeningiz) `config.js` dagi **`SITE_URL`** ga yozing va qayta deploy qiling.
+1. Saytingiz manzilini (masalan `https://digital-shoe-museum.vercel.app` yoki o'z domeningiz) `config.js` dagi **`SITE_URL`** ga yozing va qayta deploy qiling.
 2. Sayt `localhost` yoki lokal IP da ochilsa, QR kodlar **ataylab o'chirilgan** (ogohlantirish chiqadi) — xato QR chop etilmasligi uchun.
 
 ## 3. Ishlatish
