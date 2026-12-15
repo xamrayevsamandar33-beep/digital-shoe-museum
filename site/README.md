@@ -35,7 +35,7 @@ _redirects, vercel.json   /models/xxx kabi to'g'ridan-to'g'ri linklar uchun
 
 ## 2. Deploy (haqiqiy domen kerak — QR shunga bog'lanadi)
 
-**Netlify (eng oson):** https://app.netlify.com/drop ga `salamander` papkasini tashlang. `_redirects` fayli avtomatik ishlaydi.
+**Netlify (eng oson):** https://app.netlify.com/drop ga `site` papkasini tashlang. `_redirects` fayli avtomatik ishlaydi.
 **Vercel:** papkani GitHub ga yuklab import qiling (`vercel.json` tayyor).
 
 Deploydan keyin:
