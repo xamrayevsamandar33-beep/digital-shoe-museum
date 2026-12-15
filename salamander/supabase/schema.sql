@@ -1,4 +1,4 @@
--- Salamander Digital Museum — Supabase schema
+-- Digital Shoe Museum — Supabase schema
 -- Run this whole file once in: Supabase Dashboard > SQL Editor > New query
 
 create extension if not exists pgcrypto;

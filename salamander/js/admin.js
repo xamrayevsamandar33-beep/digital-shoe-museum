@@ -34,7 +34,7 @@ async function resizeImage(file, maxW = 1000) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
-  g.fillStyle = '#f2f0ec'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#eef3f4'; g.fillRect(0, 0, w, h);
   g.drawImage(bmp, 0, 0, w, h);
   return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.85));
 }
@@ -52,7 +52,7 @@ export async function mountAdmin(root) {
   view.className = 'wrap admin';
   root.innerHTML = '';
   root.appendChild(view);
-  document.title = 'Staff — Salamander Digital Museum';
+  document.title = 'Staff — Digital Shoe Museum';
 
   const killPreview = () => { if (preview) { preview.destroy(); preview = null; } blobUrls.forEach((u) => URL.revokeObjectURL(u)); blobUrls = []; };
   const cleanupAll = () => { killPreview(); if (S.thumbUrl) URL.revokeObjectURL(S.thumbUrl); };
@@ -131,7 +131,7 @@ export async function mountAdmin(root) {
     await loadModels();
     const problem = siteUrlProblem();
     const items = [
-      { title: 'Museum homepage', url: homeUrl(), name: 'salamander-museum-home' },
+      { title: 'Museum homepage', url: homeUrl(), name: 'digital-shoe-museum-home' },
       ...S.cats.map((c) => ({ title: `Category — ${c.name}`, url: categoryUrl(c.slug), name: `category-${c.slug}` })),
       ...S.models.filter((m) => m.status === 'published').map((m) => ({ title: m.title, url: modelUrl(m.public_id), name: m.public_id })),
     ];

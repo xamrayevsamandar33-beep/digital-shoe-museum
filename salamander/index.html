@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Salamander Digital Museum</title>
-  <meta name="description" content="Explore footwear design, shoe construction and historical footwear in interactive 3D — Salamander Digital Museum.">
+  <title>Digital Shoe Museum</title>
+  <meta name="description" content="Explore footwear design, shoe construction and historical footwear in interactive 3D — Digital Shoe Museum.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Salamander Digital Museum">
+  <meta property="og:title" content="Digital Shoe Museum">
   <meta property="og:type" content="website">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <script type="importmap">
   {
@@ -33,9 +33,9 @@
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="brand" href="/" aria-label="Salamander Digital Museum — home">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E2531F"/><path d="M26 8c-8 0-9 6-5 9.5s3 8.5-5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M21 15.5l5.500-1.500M17.500 26l-5.500 2" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><circle cx="27.500" cy="8.500" r="1.600" fill="#fff"/></svg>
-        <span><b>Salamander</b><small>Digital Museum</small></span>
+      <a class="brand" href="/" aria-label="Digital Shoe Museum — home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5F8784"/><path d="M20 9 30 14.5v11L20 31 10 25.5v-11zM10 14.5 20 20l10-5.5M20 20v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <span><b>Digital Shoe</b><small>Museum</small></span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="/" data-nav="/">Home</a>
@@ -58,7 +58,7 @@
   <div class="drawer-bg" id="drawerBg"></div>
   <aside class="drawer" id="drawer" aria-label="Menu">
     <div class="dh">
-      <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E2531F"/><path d="M26 8c-8 0-9 6-5 9.5s3 8.5-5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="27.500" cy="8.500" r="1.600" fill="#fff"/></svg><span><b>Salamander</b><small>Digital Museum</small></span></a>
+      <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5F8784"/><path d="M20 9 30 14.5v11L20 31 10 25.5v-11zM10 14.5 20 20l10-5.5M20 20v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>Digital Shoe</b><small>Museum</small></span></a>
       <button class="icon-btn" id="drawerClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <nav>
@@ -84,22 +84,26 @@
 
   <main id="main"></main>
 
+  <div class="partner-strip">
+    <img src="/assets/kulturgeschichtliche-sammlung-kornwestheim.jpg" alt="Kulturgeschichtliche Sammlung Kornwestheim · Stadt Kornwestheim" onerror="this.parentElement.hidden=true">
+  </div>
+
   <footer class="site-footer">
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a class="brand" href="/" style="color:#fff"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E2531F"/><path d="M26 8c-8 0-9 6-5 9.5s3 8.5-5 14.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="27.500" cy="8.500" r="1.600" fill="#fff"/></svg><span><b>Salamander</b><small style="color:#9aa0a8">Digital Museum</small></span></a>
+          <a class="brand" href="/" style="color:#fff"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5F8784"/><path d="M20 9 30 14.5v11L20 31 10 25.5v-11zM10 14.5 20 20l10-5.5M20 20v11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span><b>Digital Shoe</b><small style="color:#a9bab8">Museum</small></span></a>
           <p style="margin-top:16px;max-width:30em">An interactive 3D museum of footwear design, construction and history.</p>
         </div>
         <div><h4>Explore</h4><a href="/explore">All models</a><a href="/categories">Categories</a><a href="/popular">Popular</a><a href="/staff-picks">Staff picks</a><a href="/recent">Recently added</a></div>
         <div><h4>Museum</h4><a href="/collections">Collections</a><a href="/about">About</a><a href="/contact">Contact</a></div>
         <div><h4>Staff</h4><a href="/admin">Staff login</a></div>
       </div>
-      <div class="copy">© <span id="year"></span> Salamander Digital Museum. All 3D exhibits are shown for educational purposes.</div>
+      <div class="copy">© <span id="year"></span> Digital Shoe Museum. A student project. All 3D exhibits are shown for educational purposes.</div>
     </div>
   </footer>
 
   <script type="module" src="/js/app.js"></script>
-  <noscript><div style="padding:24px;text-align:center">Salamander Digital Museum needs JavaScript to show interactive 3D models.</div></noscript>
+  <noscript><div style="padding:24px;text-align:center">Digital Shoe Museum needs JavaScript to show interactive 3D models.</div></noscript>
 </body>
 </html>

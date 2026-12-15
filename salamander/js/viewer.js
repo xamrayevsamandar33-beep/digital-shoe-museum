@@ -784,7 +784,7 @@ export function mountViewer(container, opts = {}) {
     c.width = w; c.height = h;
     const g = c.getContext('2d');
     const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, '#f7f6f3'); gr.addColorStop(1, '#e4e2dc');
+    gr.addColorStop(0, '#f4f7f8'); gr.addColorStop(1, '#dfe7e9');
     g.fillStyle = gr;
     g.fillRect(0, 0, w, h);
     g.drawImage(src, 0, 0, w, h);

@@ -9,7 +9,7 @@ import {
 import { CONFIG } from '../config.js';
 
 const main = $('#main');
-const SITE = 'Salamander Digital Museum';
+const SITE = 'Digital Shoe Museum';
 let cleanup = null;
 let routeToken = 0;
 let catCache = null;
@@ -205,12 +205,12 @@ async function pageHome() {
 
   <section class="block tint"><div class="wrap about-grid">
     <div><span class="eyebrow">About the museum</span><h2>A living archive of how shoes are made.</h2>
-      <p>Salamander Digital Museum brings footwear design and craftsmanship to everyone. Every exhibit is a real 3D model you can rotate, zoom into and inspect layer by layer — from the sole to the stitching.</p>
+      <p>Digital Shoe Museum brings footwear design and craftsmanship to everyone. Every exhibit is a real 3D model you can rotate, zoom into and inspect layer by layer — from the sole to the stitching.</p>
       <a class="btn ghost" href="/about">Read more</a></div>
     <div class="panel"><h3>Scan &amp; explore</h3><p class="muted">Every exhibition has its own QR code. Scan it with your phone to open the exact model.</p><div id="homeQr"></div></div>
   </div></section>`;
 
-  renderQrBlock($('#homeQr'), homeUrl(), 'salamander-museum-home', { compact: true });
+  renderQrBlock($('#homeQr'), homeUrl(), 'digital-shoe-museum-home', { compact: true });
 
   const goBtn = $('#fvGo');
   if (goBtn) goBtn.addEventListener('click', async () => {
@@ -395,15 +395,15 @@ async function pageAbout() {
   main.innerHTML = `${head('About the Museum', 'Where footwear design meets interactive technology.')}
     <div class="wrap" style="padding:36px 20px 60px"><div class="about-grid">
       <div>
-        <p style="font-size:1.1rem">Salamander Digital Museum is an online exhibition of footwear: finished designs, construction details, historical pieces and experimental prototypes — each captured as a 3D model that visitors can explore freely.</p>
+        <p style="font-size:1.1rem">Digital Shoe Museum is an online exhibition of footwear: finished designs, construction details, historical pieces and experimental prototypes — each captured as a 3D model that visitors can explore freely.</p>
         <p>Inspect how an Oxford is lasted, how a running sole is layered, or how a boot from another century was stitched. The built-in inspector lets you look at base colour, material channels, wireframe, normals and UV layout, so every exhibit doubles as a learning tool.</p>
         <p>Every exhibition has a permanent address and a QR code, so a physical display, a poster or a classroom handout can open the exact model on a phone in one scan.</p>
         <div class="btn-row"><a class="btn accent" href="/explore">Start exploring</a><a class="btn ghost" href="/contact">Get in touch</a></div>
       </div>
       <div class="panel"><h3>Museum QR code</h3><p class="muted">Scan to open the museum homepage.</p><div id="homeQr"></div></div>
     </div></div>`;
-  renderQrBlock($('#homeQr'), homeUrl(), 'salamander-museum-home');
-  setMeta('About', 'About Salamander Digital Museum.');
+  renderQrBlock($('#homeQr'), homeUrl(), 'digital-shoe-museum-home');
+  setMeta('About', 'About Digital Shoe Museum.');
 }
 
 async function pageContact() {
@@ -421,7 +421,7 @@ async function pageContact() {
     const body = `${f.get('msg')}\n\n— ${f.get('name')} (${f.get('email')})`;
     location.href = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('Museum enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
   });
-  setMeta('Contact', 'Contact Salamander Digital Museum.');
+  setMeta('Contact', 'Contact Digital Shoe Museum.');
 }
 
 async function pageAdmin() {
