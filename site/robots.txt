@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://digital-shoe-museum.vercel.app/sitemap.xml

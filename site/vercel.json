@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/((?!css/|js/|assets/|config.js).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/((?!css/|js/|assets/|api/|config.js|robots.txt|google[\\w-]*\\.html).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
