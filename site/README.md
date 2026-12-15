@@ -1,5 +1,7 @@
 # Digital Shoe Museum
 
+Sayt: https://digital-shoe-museum.vercel.app (admin: /admin)
+
 Footwear uchun 3D onlayn muzey: Three.js viewer + inspector, admin panel (GLB/glTF yuklash), har bir model uchun avtomatik QR kod.
 Backend: **Supabase** (baza + doimiy cloud storage + admin login). Frontend: build talab qilmaydi (oddiy HTML/JS), istalgan static hostingda ishlaydi.
 
