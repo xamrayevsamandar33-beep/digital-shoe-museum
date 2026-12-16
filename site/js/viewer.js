@@ -303,8 +303,39 @@ export function mountViewer(container, opts = {}) {
     (Array.isArray(o) ? o : [o]).forEach(fn);
   }
 
+  // Some exports (e.g. CLO3D) contain a few NaN vertices; they make the bounding box NaN
+  // and the camera can't frame the model. Move them onto a valid vertex (zero-size triangles).
+  function fixBadPoints(g) {
+    const attr = g.attributes.position;
+    if (!attr || attr.isInterleavedBufferAttribute) return;
+    const a = attr.array, s = attr.itemSize;
+    const okAt = (i) => { for (let k = 0; k < s; k++) if (!Number.isFinite(a[i + k])) return false; return true; };
+    let good = -1;
+    for (let i = 0; i < a.length; i += s) if (okAt(i)) { good = i; break; }
+    if (good < 0) return;
+    let fixed = false;
+    for (let i = 0; i < a.length; i += s) {
+      if (okAt(i)) continue;
+      for (let k = 0; k < s; k++) a[i + k] = a[good + k];
+      fixed = true;
+    }
+    if (!fixed) return;
+    attr.needsUpdate = true;
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+  }
+
   function onLoaded(gltf) {
     model = gltf.scene;
+    // Nodes with a broken transform (NaN rotation, usually at zero scale) can't be drawn.
+    model.traverse((o) => {
+      const t = [...o.position.toArray(), ...o.quaternion.toArray(), ...o.scale.toArray()];
+      if (t.every(Number.isFinite)) return;
+      o.position.set(0, 0, 0);
+      o.quaternion.identity();
+      o.scale.setScalar(0);
+      o.visible = false;
+    });
     stage.add(model);
     let tris = 0;
     const caps = { albedo: true, specular: false, gloss: false, ao: false, uv: false };
@@ -316,7 +347,8 @@ export function mountViewer(container, opts = {}) {
       o.userData.orig = o.material;
       o.castShadow = true;
       const g = o.geometry;
-      tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+      fixBadPoints(g);
+      tris +=(g.index ? g.index.count : g.attributes.position.count) / 3;
       if (g.attributes.uv) caps.uv = true;
       eachMat(o, (m) => {
         if (m.metalnessMap) caps.specular = true;
@@ -330,7 +362,10 @@ export function mountViewer(container, opts = {}) {
     if (!meshes.length) throw new Error('This file contains no 3D geometry.');
     state.caps = caps;
 
-    const box = new THREE.Box3().setFromObject(model);
+    const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3();
+    meshes.forEach((o) => { if (shown(o)) box.expandByObject(o); });
     if (box.isEmpty()) throw new Error('This model has no visible geometry.');
     const center = box.getCenter(new THREE.Vector3());
     box.getSize(size);
