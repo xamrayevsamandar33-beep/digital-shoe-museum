@@ -178,7 +178,7 @@ textarea { min-height: 96px; resize: vertical; } input:focus, select:focus, text
 .toast-success { background: var(--ok); } .toast-error { background: var(--bad); }
 
 /* ================= 3D viewer ================= */
-.vw { position: relative; width: 100%; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; outline: none; background: linear-gradient(180deg, #f8f7f4, #e5e2dc); }
+.vw { position: relative; width: 100%; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; outline: none; background: radial-gradient(70% 55% at 50% 38%, #ffffff 0%, #e8efec 45%, #b9cbc6 100%); }
 .vw[data-bg=studio] { background: radial-gradient(120% 90% at 50% 35%, #8b8683, #3a3837 80%); } .vw[data-bg=dark] { background: radial-gradient(120% 90% at 50% 40%, #2a2c30, #0c0d0f); }
 .vw-stage, .vw-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .vw-stage canvas { cursor: grab; outline: none; } .vw-stage canvas:active { cursor: grabbing; }
